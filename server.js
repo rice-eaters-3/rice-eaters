@@ -491,6 +491,7 @@ function validateOrigin(req){
 }
 async function api(req,res,url,sid){
   const pathname=url.pathname;
+  if(pathname.startsWith('/api/novels/'))return require('./private/novels.js').handle(req,res,url,{DATA_DIR,json,fail,requestBody});
   if(pathname.startsWith('/api/live2d/')){
     requireOperator(req,res);
     return live2dService.handle(req,res,url,sid);
@@ -1110,6 +1111,7 @@ function staticFile(req,res,url,sid){
   let name;
   try{name=decodeURIComponent(url.pathname)}catch(e){fail(400,'잘못된 경로입니다.')}
   if(name==='/'||name==='/index.html')name='/index.html';
+  if(name==='/novels'||name==='/novels/')name='/apps/ai-novels/index.html';
   if(name==='/mars')name='/apps/terraforming-mars/index.html';
   if(name==='/private'||name==='/private/')name='/apps/operator/index.html';
   if(name==='/live2d'||name==='/live2d/')name='/apps/operator/index.html';
